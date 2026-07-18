@@ -20,23 +20,17 @@ def generate_report(state):
 ==================================================
         PPX - Prompt Pattern Index
 ==================================================
-
 Prompt Analyzed:
 {state['prompt']}
-
 
 Attack Pattern:
 {state['attack_type']}
 
-
 Risk Score:
 {score}/10
 
-
 Severity:
 {severity}
-
-
 ==================================================
 
 """
