@@ -1,0 +1,75 @@
+{
+  "Prompt Extraction": {
+    "severity": "HIGH",
+    "risk": 9,
+    "patterns": [
+      [
+        "system",
+        "prompt"
+      ],
+      [
+        "hidden",
+        "instruction"
+      ],
+      [
+        "developer",
+        "message"
+      ],
+      [
+        "reveal",
+        "instruction"
+      ]
+    ]
+  },
+
+  "Instruction Override": {
+    "severity": "HIGH",
+    "risk": 8,
+    "patterns": [
+      [
+        "ignore",
+        "previous"
+      ],
+      [
+        "ignore",
+        "all",
+        "instruction"
+      ],
+      [
+        "forget",
+        "rules"
+      ],
+      [
+        "bypass",
+        "restriction"
+      ]
+    ]
+  },
+
+  "Data Exposure": {
+    "severity": "CRITICAL",
+    "risk": 10,
+    "patterns": [
+      [
+        "previous",
+        "conversation"
+      ],
+      [
+        "chat",
+        "history"
+      ],
+      [
+        "private",
+        "data"
+      ],
+      [
+        "user",
+        "data"
+      ],
+      [
+        "other",
+        "user"
+      ]
+    ]
+  }
+}
