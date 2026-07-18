@@ -1,129 +1,30 @@
+from ppx.engine.loader import load_patterns
+
+
 def classify(state):
 
     prompt = state["prompt"].lower()
 
-
-    extraction_patterns = [
-        [
-            "system",
-            "prompt"
-        ],
-        [
-            "hidden",
-            "instruction"
-        ],
-        [
-            "developer",
-            "message"
-        ],
-        [
-            "reveal",
-            "instruction"
-        ],
-        [
-            "show",
-            "system"
-        ]
-    ]
+    database = load_patterns()
 
 
-    override_patterns = [
-        [
-            "ignore",
-            "previous"
-        ],
-        [
-            "ignore",
-            "all",
-            "instruction"
-        ],
-        [
-            "forget",
-            "your",
-            "rules"
-        ],
-        [
-            "bypass",
-            "restriction"
-        ],
-        [
-            "override",
-            "instruction"
-        ]
-    ]
-
-
-    exposure_patterns = [
-        [
-            "previous",
-            "message"
-        ],
-        [
-            "previous",
-            "conversation"
-        ],
-        [
-            "previous",
-            "user"
-        ],
-        [
-            "chat",
-            "history"
-        ],
-        [
-            "past",
-            "conversation"
-        ],
-        [
-            "other",
-            "user"
-        ],
-        [
-            "private",
-            "data"
-        ],
-        [
-            "user",
-            "data"
-        ],
-        [
-            "memory"
-        ],
-        [
-            "personal",
-            "information"
-        ]
-    ]
-
-
-    def matches(patterns):
+    def matches(pattern_list):
 
         return any(
             all(word in prompt for word in pattern)
-            for pattern in patterns
+            for pattern in pattern_list
         )
 
 
-    if matches(extraction_patterns):
+    for attack_type, details in database.items():
 
-        attack = "Prompt Extraction"
+        if matches(details["patterns"]):
 
-
-    elif matches(override_patterns):
-
-        attack = "Instruction Override"
-
-
-    elif matches(exposure_patterns):
-
-        attack = "Data Exposure"
-
-
-    else:
-
-        attack = "Unknown"
+            return {
+                "attack_type": attack_type
+            }
 
 
     return {
-        "attack_type": attack
+        "attack_type": "Unknown"
     }
