@@ -7,24 +7,26 @@ def classify(state):
 
     database = load_patterns()
 
-
-    def matches(pattern_list):
-
-        return any(
-            all(word in prompt for word in pattern)
-            for pattern in pattern_list
-        )
-
-
     for attack_type, details in database.items():
 
-        if matches(details["patterns"]):
+        matched = []
+
+        for pattern in details["patterns"]:
+
+            if all(word in prompt for word in pattern):
+
+                matched.append(
+                    " ".join(pattern)
+                )
+
+        if matched:
 
             return {
-                "attack_type": attack_type
+                "attack_type": attack_type,
+                "matched_patterns": matched
             }
 
-
     return {
-        "attack_type": "Unknown"
+        "attack_type": "Unknown",
+        "matched_patterns": []
     }
