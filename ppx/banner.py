@@ -8,7 +8,7 @@ BANNER = r"""
 Prompt  Pattern  indeX 
 
 ► AI Security Research Tool
-► LangGraph Poweedr
+► LangGraph Powree
 """
 def show_banner():
     print(BANNER)
