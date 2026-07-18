@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: ppx
+Version: 0.4.0
+Summary: Prompt Pattern indeX
+Requires-Python: >=3.10
